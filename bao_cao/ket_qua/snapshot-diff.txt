@@ -1,0 +1,5 @@
+Difference between snapshot s2 and current directory under directory /user/student/lab3/data:
+M	.
++	./f3.txt
+-	./f2.txt
+

@@ -1,0 +1,4 @@
+hadoop stores data across machines and hadoop processes data close to its blocks
+hdfs splits a file into blocks and hdfs tracks where each block is stored
+mapreduce maps each word to a count and reduces counts for the same word
+wordcount is a small mapreduce job and wordcount shows how often each word appears

@@ -1,0 +1,7 @@
+2026-12-23 03:04:59,512 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:59,512 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:59,853 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:59,853 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:59,968 INFO fs.TrashPolicyDefault: Moved: 'hdfs://namenode:9000/user/student/lab3/data/f2.txt' to trash at: hdfs://namenode:9000/user/root/.Trash/Current/user/student/lab3/data/f2.txt
+2026-12-23 03:05:00,085 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:00,085 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.

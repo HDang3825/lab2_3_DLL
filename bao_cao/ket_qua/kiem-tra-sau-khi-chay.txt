@@ -1,0 +1,23 @@
+﻿dfs.permissions.enabled:
+false
+fs.trash.interval:
+0
+Safe mode is OFF
+Found 3 items
+drwxr-xr-x   - root supergroup          0 2026-12-23 03:06 /user/student/lab3/data/.snapshot/backup_20261223_100613
+drwxr-xr-x   - root supergroup          0 2026-12-23 03:06 /user/student/lab3/data/.snapshot/s1
+drwxr-xr-x   - root supergroup          0 2026-12-23 03:06 /user/student/lab3/data/.snapshot/s2
+Difference between snapshot s2 and current directory under directory /user/student/lab3/data:
+M	.
++	./f3.txt
+-	./f2.txt
+
+drwx------   - root ketoan          0 2026-12-23 03:01 /user/student/lab3/private
+-rw-r-----   1 root nogroup         14 2026-12-23 03:05 /user/student/lab3/log.txt
+           6               0            none             inf            1            5                 35 /user/student/lab3/nhom
+Found 2 items
+-rw-r--r--   1 root supergroup          0 2026-12-23 02:59 /user/student/output/wordcount/_SUCCESS
+-rw-r--r--   1 root supergroup        301 2026-12-23 02:59 /user/student/output/wordcount/part-r-00000
+Found 2 items
+-rw-r--r--   1 root supergroup          0 2026-12-23 02:59 /user/student/output/wordcount_repeat/_SUCCESS
+-rw-r--r--   1 root supergroup         23 2026-12-23 02:59 /user/student/output/wordcount_repeat/part-r-00000

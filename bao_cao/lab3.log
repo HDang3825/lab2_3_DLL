@@ -1,0 +1,1271 @@
+﻿+ hdfs dfs -test -e /user/student/input/sample.txt
++ hdfs dfs -mkdir -p /user/student/lab3
++ hdfs dfsadmin -report
++ head -n 20 cluster-report.txt
+Configured Capacity: 1081101176832 (1006.85 GB)
+Present Capacity: 1020240237812 (950.17 GB)
+DFS Remaining: 1020239392768 (950.17 GB)
+DFS Used: 845044 (825.24 KB)
+DFS Used%: 0.00%
+Replicated Blocks:
+	Under replicated blocks: 13
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 13
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
++ grep 'Live datanodes (1)' cluster-report.txt
+Live datanodes (1):
+
+BLOCK VA BAN SAO
++ printf '\nBLOCK VA BAN SAO\n'
++ seq 1 40000000
++ wc -c
+348888897
++ hdfs dfs -D dfs.replication=1 -D dfs.blocksize=134217728 -put big.txt /user/student/lab3/big.txt
+2026-12-23 03:00:10,998 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:00:11,663 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:00:12,349 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
++ hdfs dfs -ls -h /user/student/lab3
+Found 1 items
+-rw-r--r--   1 root supergroup    332.7 M 2026-12-23 03:00 /user/student/lab3/big.txt
++ hdfs fsck /user/student/lab3/big.txt -files -blocks -locations
++ tee fsck-128.txt
+Connecting to namenode via http://namenode:9870/fsck?ugi=root&files=1&blocks=1&locations=1&path=%2Fuser%2Fstudent%2Flab3%2Fbig.txt
+FSCK started by root (auth:SIMPLE) from /172.18.0.2 for path /user/student/lab3/big.txt at Wed Dec 23 03:00:16 UTC 2026
+/user/student/lab3/big.txt 348888897 bytes, replicated: replication=1, 3 block(s):  OK
+0. BP-1213209207-172.18.0.2-1797392839355:blk_1073741869_1045 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.5:9866,DS-11fdb97f-67dd-4c16-ae79-28f45068b4da,DISK]]
+1. BP-1213209207-172.18.0.2-1797392839355:blk_1073741870_1046 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.5:9866,DS-11fdb97f-67dd-4c16-ae79-28f45068b4da,DISK]]
+2. BP-1213209207-172.18.0.2-1797392839355:blk_1073741871_1047 len=80453441 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.5:9866,DS-11fdb97f-67dd-4c16-ae79-28f45068b4da,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	348888897 B
+ Total files:	1
+ Total blocks (validated):	3 (avg. block size 116296299 B)
+ Minimally replicated blocks:	3 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+FSCK ended at Wed Dec 23 03:00:16 UTC 2026 in 9 milliseconds
+
+
+The filesystem under path '/user/student/lab3/big.txt' is HEALTHY
++ grep -E 'Total blocks \(validated\): +3([^0-9]|$)' fsck-128.txt
+--- Tiep tuc tu kiem tra fsck sau khi sua mau doc tab trong Hadoop 3.2.1 ---
+sed: -e expression #1, char 7: unterminated address regex
++ grep -E 'Total blocks \(validated\):[[:space:]]+3([^0-9]|$)' fsck-128.txt
+ Total blocks (validated):	3 (avg. block size 116296299 B)
++ grep len=80453441 fsck-128.txt
+2. BP-1213209207-172.18.0.2-1797392839355:blk_1073741871_1047 len=80453441 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.5:9866,DS-11fdb97f-67dd-4c16-ae79-28f45068b4da,DISK]]
++ hdfs dfs -D dfs.replication=1 -D dfs.blocksize=67108864 -put big.txt /user/student/lab3/big64.txt
+2026-12-23 03:01:01,787 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:01:02,580 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:01:03,540 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:01:04,347 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:01:05,154 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:01:05,865 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
++ hdfs fsck /user/student/lab3/big64.txt -files -blocks
++ tee fsck-64.txt
+Connecting to namenode via http://namenode:9870/fsck?ugi=root&files=1&blocks=1&path=%2Fuser%2Fstudent%2Flab3%2Fbig64.txt
+FSCK started by root (auth:SIMPLE) from /172.18.0.2 for path /user/student/lab3/big64.txt at Wed Dec 23 03:01:10 UTC 2026
+/user/student/lab3/big64.txt 348888897 bytes, replicated: replication=1, 6 block(s):  OK
+0. BP-1213209207-172.18.0.2-1797392839355:blk_1073741872_1048 len=67108864 Live_repl=1
+1. BP-1213209207-172.18.0.2-1797392839355:blk_1073741873_1049 len=67108864 Live_repl=1
+2. BP-1213209207-172.18.0.2-1797392839355:blk_1073741874_1050 len=67108864 Live_repl=1
+3. BP-1213209207-172.18.0.2-1797392839355:blk_1073741875_1051 len=67108864 Live_repl=1
+4. BP-1213209207-172.18.0.2-1797392839355:blk_1073741876_1052 len=67108864 Live_repl=1
+5. BP-1213209207-172.18.0.2-1797392839355:blk_1073741877_1053 len=13344577 Live_repl=1
+
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	348888897 B
+ Total files:	1
+ Total blocks (validated):	6 (avg. block size 58148149 B)
+ Minimally replicated blocks:	6 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+FSCK ended at Wed Dec 23 03:01:10 UTC 2026 in 7 milliseconds
+
+
+The filesystem under path '/user/student/lab3/big64.txt' is HEALTHY
++ grep -E 'Total blocks \(validated\):[[:space:]]+6([^0-9]|$)' fsck-64.txt
++ grep len=13344577 fsck-64.txt
+ Total blocks (validated):	6 (avg. block size 58148149 B)
+5. BP-1213209207-172.18.0.2-1797392839355:blk_1073741877_1053 len=13344577 Live_repl=1
++ hdfs dfs -stat '%n | size=%b | block=%o | rep=%r' '/user/student/lab3/big*.txt'
+big.txt | size=348888897 | block=134217728 | rep=1
+big64.txt | size=348888897 | block=67108864 | rep=1
++ hdfs dfs -setrep 2 /user/student/lab3/big64.txt
+Replication 2 set: /user/student/lab3/big64.txt
++ hdfs fsck /user/student/lab3/big64.txt
++ tee fsck-rep2.txt
+Connecting to namenode via http://namenode:9870/fsck?ugi=root&path=%2Fuser%2Fstudent%2Flab3%2Fbig64.txt
+FSCK started by root (auth:SIMPLE) from /172.18.0.2 for path /user/student/lab3/big64.txt at Wed Dec 23 03:01:18 UTC 2026
+
+/user/student/lab3/big64.txt:  Under replicated BP-1213209207-172.18.0.2-1797392839355:blk_1073741872_1048. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+
+/user/student/lab3/big64.txt:  Under replicated BP-1213209207-172.18.0.2-1797392839355:blk_1073741873_1049. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+
+/user/student/lab3/big64.txt:  Under replicated BP-1213209207-172.18.0.2-1797392839355:blk_1073741874_1050. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+
+/user/student/lab3/big64.txt:  Under replicated BP-1213209207-172.18.0.2-1797392839355:blk_1073741875_1051. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+
+/user/student/lab3/big64.txt:  Under replicated BP-1213209207-172.18.0.2-1797392839355:blk_1073741876_1052. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+
+/user/student/lab3/big64.txt:  Under replicated BP-1213209207-172.18.0.2-1797392839355:blk_1073741877_1053. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	348888897 B
+ Total files:	1
+ Total blocks (validated):	6 (avg. block size 58148149 B)
+ Minimally replicated blocks:	6 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	6 (100.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		6 (50.0 %)
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+FSCK ended at Wed Dec 23 03:01:18 UTC 2026 in 3 milliseconds
+
+
+The filesystem under path '/user/student/lab3/big64.txt' is HEALTHY
++ grep -Ei 'Under-replicated blocks:[[:space:]]+6([^0-9]|$)' fsck-rep2.txt
+ Under-replicated blocks:	6 (100.0 %)
++ hdfs dfs -du -h /user/student/lab3/big64.txt
+332.7 M  665.5 M  /user/student/lab3/big64.txt
++ hdfs dfs -setrep 1 /user/student/lab3/big64.txt
+Replication 1 set: /user/student/lab3/big64.txt
++ hdfs dfs -df -h /
+Filesystem                Size     Used  Available  Use%
+hdfs://namenode:9000  1006.9 G  671.5 M    949.2 G    0%
++ hdfs dfs -du -h /user/student/lab3
+332.7 M  332.7 M  /user/student/lab3/big.txt
+332.7 M  332.7 M  /user/student/lab3/big64.txt
+
+QUYEN TRUY CAP
++ printf '\nQUYEN TRUY CAP\n'
++ printf 'Bang luong phong ke toan - du lieu mau\n'
++ hdfs dfs -mkdir /user/student/lab3/private
++ hdfs dfs -D dfs.replication=1 -put luong.txt /user/student/lab3/private/
+2026-12-23 03:01:34,904 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
++ hdfs dfs -chmod 700 /user/student/lab3/private
++ hdfs dfs -ls -d /user/student/lab3/private
+drwx------   - root supergroup          0 2026-12-23 03:01 /user/student/lab3/private
++ runuser -u nobody -- id
+uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup)
++ expect_failure 'Permission denied' runuser -u nobody -- hdfs dfs -cat /user/student/lab3/private/luong.txt
++ local 'expected=Permission denied' output
++ shift
+++ runuser -u nobody -- hdfs dfs -cat /user/student/lab3/private/luong.txt
++ output='2026-12-23 03:01:41,034 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+Bang luong phong ke toan - du lieu mau'
++ printf '%s\nLENH THANH CONG NGOAI DU KIEN: %s\n' '2026-12-23 03:01:41,034 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+Bang luong phong ke toan - du lieu mau' 'runuser -u nobody -- hdfs dfs -cat /user/student/lab3/private/luong.txt'
+2026-12-23 03:01:41,034 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+Bang luong phong ke toan - du lieu mau
+LENH THANH CONG NGOAI DU KIEN: runuser -u nobody -- hdfs dfs -cat /user/student/lab3/private/luong.txt
++ return 1
+--- NameNode: bat tam dfs.permissions.enabled=true, backup cau hinh goc truoc khi restart ---
+2026-12-23 03:03:03,680 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:03,681 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:03,772 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:03,772 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:03,838 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:03,838 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:03,887 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:03,887 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:03,925 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:03,925 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+true
++ hdfs dfsadmin -safemode wait
+2026-12-23 03:03:40,585 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:40,586 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:40,743 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:40,743 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:40,829 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:40,830 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:41,553 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:41,553 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Safe mode is OFF
+2026-12-23 03:03:46,775 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:46,775 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ runuser -u nobody -- id
+uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup)
++ expect_failure 'Permission denied' runuser -u nobody -- hdfs dfs -cat /user/student/lab3/private/luong.txt
++ local 'expected=Permission denied' output
++ shift
+++ runuser -u nobody -- hdfs dfs -cat /user/student/lab3/private/luong.txt
+2026-12-23 03:03:47,896 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:47,897 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:48,517 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:48,517 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+cat: Permission denied: user=nobody, access=EXECUTE, inode="/user/student/lab3/private":root:supergroup:drwx------
+2026-12-23 03:03:48,772 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:48,773 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ output='2026-12-23 03:03:47,896 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:47,897 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:48,517 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:48,517 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+cat: Permission denied: user=nobody, access=EXECUTE, inode="/user/student/lab3/private":root:supergroup:drwx------
+2026-12-23 03:03:48,772 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:48,773 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.'
++ printf '%s\n' '2026-12-23 03:03:47,896 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:47,897 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:48,517 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:48,517 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+cat: Permission denied: user=nobody, access=EXECUTE, inode="/user/student/lab3/private":root:supergroup:drwx------
+2026-12-23 03:03:48,772 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:48,773 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.'
++ grep -Eiq -- 'Permission denied'
++ hdfs dfs -cat /user/student/lab3/private/luong.txt
+2026-12-23 03:03:49,928 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:49,929 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:50,249 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:50,249 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:50,868 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+Bang luong phong ke toan - du lieu mau
+2026-12-23 03:03:51,229 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:51,229 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -chgrp ketoan /user/student/lab3/private
+2026-12-23 03:03:52,656 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:52,657 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:53,315 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:53,315 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:53,897 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:53,898 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -ls -d /user/student/lab3/private
+2026-12-23 03:03:55,060 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:55,060 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:55,531 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:03:55,531 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+drwx------   - root ketoan          0 2026-12-23 03:01 /user/student/lab3/private
+2026-12-23 03:04:02,308 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:02,309 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ printf '\nHAN MUC\n'
++ for i in 1 2 3 4 5 6
++ printf 'file %s\n' 1
+
+HAN MUC
++ for i in 1 2 3 4 5 6
++ printf 'file %s\n' 2
++ for i in 1 2 3 4 5 6
++ printf 'file %s\n' 3
++ for i in 1 2 3 4 5 6
++ printf 'file %s\n' 4
++ for i in 1 2 3 4 5 6
++ printf 'file %s\n' 5
++ for i in 1 2 3 4 5 6
++ printf 'file %s\n' 6
++ hdfs dfs -mkdir /user/student/lab3/quota /user/student/lab3/space
+2026-12-23 03:04:03,335 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:03,335 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:03,746 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:03,746 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:04,068 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:04,068 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfsadmin -setQuota 3 /user/student/lab3/quota
+2026-12-23 03:04:04,812 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:04,813 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:04,887 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:04,887 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:04,941 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:04,941 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:05,572 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:05,572 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:05,793 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:05,793 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -D dfs.replication=1 -put f1.txt f2.txt /user/student/lab3/quota/
+2026-12-23 03:04:06,826 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:06,826 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:07,174 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:07,174 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:07,392 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:04:07,939 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:04:08,079 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:08,079 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ expect_failure 'quota.*exceed|NSQuotaExceededException' hdfs dfs -D dfs.replication=1 -put f3.txt /user/student/lab3/quota/
++ local 'expected=quota.*exceed|NSQuotaExceededException' output
++ shift
+++ hdfs dfs -D dfs.replication=1 -put f3.txt /user/student/lab3/quota/
++ output='2026-12-23 03:04:09,026 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:09,026 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:09,376 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:09,376 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+put: The NameSpace quota (directories and files) of directory /user/student/lab3/quota is exceeded: quota=3 file count=4
+2026-12-23 03:04:09,634 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:09,634 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.'
++ printf '%s\n' '2026-12-23 03:04:09,026 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:09,026 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:09,376 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:09,376 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+put: The NameSpace quota (directories and files) of directory /user/student/lab3/quota is exceeded: quota=3 file count=4
+2026-12-23 03:04:09,634 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:09,634 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.'
++ grep -Eiq -- 'quota.*exceed|NSQuotaExceededException'
+2026-12-23 03:04:09,026 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:09,026 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:09,376 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:09,376 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+put: The NameSpace quota (directories and files) of directory /user/student/lab3/quota is exceeded: quota=3 file count=4
+2026-12-23 03:04:09,634 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:09,634 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -count -q -h /user/student/lab3/quota
+2026-12-23 03:04:10,606 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:10,607 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:11,074 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:11,074 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+           3               0            none             inf            1            2                 14 /user/student/lab3/quota
+2026-12-23 03:04:11,323 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:11,323 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfsadmin -setSpaceQuota 200m /user/student/lab3/space
+2026-12-23 03:04:12,038 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:12,038 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:12,106 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:12,106 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:12,156 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:12,156 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:12,603 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:12,603 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:12,830 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:12,830 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -D dfs.replication=1 -put f1.txt /user/student/lab3/space/
+2026-12-23 03:04:13,786 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:13,786 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:14,648 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:14,648 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:14,913 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:04:15,207 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:15,208 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ expect_failure 'DiskSpace quota.*exceed|DSQuotaExceededException' hdfs dfs -D dfs.replication=1 -put big.txt /user/student/lab3/space/
++ local 'expected=DiskSpace quota.*exceed|DSQuotaExceededException' output
++ shift
+++ hdfs dfs -D dfs.replication=1 -put big.txt /user/student/lab3/space/
+2026-12-23 03:04:16,199 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:16,199 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:16,532 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:16,532 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:16,706 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+put: The DiskSpace quota of /user/student/lab3/space is exceeded: quota = 209715200 B = 200 MB but diskspace consumed = 268435463 B = 256.00 MB
+2026-12-23 03:04:32,569 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:32,569 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ output='2026-12-23 03:04:16,199 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:16,199 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:16,532 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:16,532 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:16,706 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+put: The DiskSpace quota of /user/student/lab3/space is exceeded: quota = 209715200 B = 200 MB but diskspace consumed = 268435463 B = 256.00 MB
+2026-12-23 03:04:32,569 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:32,569 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.'
++ printf '%s\n' '2026-12-23 03:04:16,199 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:16,199 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:16,532 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:16,532 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:16,706 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+put: The DiskSpace quota of /user/student/lab3/space is exceeded: quota = 209715200 B = 200 MB but diskspace consumed = 268435463 B = 256.00 MB
+2026-12-23 03:04:32,569 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:32,569 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.'
++ grep -Eiq -- 'DiskSpace quota.*exceed|DSQuotaExceededException'
++ hdfs dfs -count -q -h /user/student/lab3/space
+2026-12-23 03:04:34,230 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:34,230 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:34,602 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:34,602 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+        none             inf           200 M         200.0 M            1            1                  7 /user/student/lab3/space
+2026-12-23 03:04:34,798 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:34,798 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -ls /user/student/lab3/space
+2026-12-23 03:04:35,840 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:35,841 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:36,335 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:36,336 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Found 1 items
+-rw-r--r--   1 root supergroup          7 2026-12-23 03:04 /user/student/lab3/space/f1.txt
+2026-12-23 03:04:36,635 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:36,635 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfsadmin -clrQuota /user/student/lab3/quota
+2026-12-23 03:04:37,528 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:37,528 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:37,636 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:37,637 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:37,777 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:37,777 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:38,367 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:38,367 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:38,606 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:38,606 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfsadmin -clrSpaceQuota /user/student/lab3/space
+2026-12-23 03:04:39,328 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:39,328 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:39,394 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:39,394 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:39,458 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:39,459 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:40,154 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:40,154 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:40,390 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:40,390 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ printf '\nSNAPSHOT VA TRASH\n'
++ hdfs dfs -mkdir /user/student/lab3/data
+
+SNAPSHOT VA TRASH
+2026-12-23 03:04:41,838 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:41,838 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:42,413 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:42,413 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:42,623 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:42,623 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -D dfs.replication=1 -put f1.txt f2.txt /user/student/lab3/data/
+2026-12-23 03:04:43,616 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:43,617 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:44,005 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:44,005 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:44,140 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:04:44,258 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:04:44,398 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:44,398 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfsadmin -allowSnapshot /user/student/lab3/data
+2026-12-23 03:04:45,127 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:45,127 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:45,191 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:45,191 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:45,323 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:45,324 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:45,858 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:45,858 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Allowing snapshot on /user/student/lab3/data succeeded
+2026-12-23 03:04:46,021 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:46,021 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -createSnapshot /user/student/lab3/data s1
+2026-12-23 03:04:47,025 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:47,025 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:47,360 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:47,360 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Created snapshot /user/student/lab3/data/.snapshot/s1
+2026-12-23 03:04:47,592 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:47,592 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -rm /user/student/lab3/data/f1.txt
+2026-12-23 03:04:48,539 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:48,539 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:48,913 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:48,913 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Deleted /user/student/lab3/data/f1.txt
+2026-12-23 03:04:49,183 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:49,184 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -ls /user/student/lab3/data/.snapshot/s1
+2026-12-23 03:04:50,165 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:50,165 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:50,511 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:50,511 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Found 2 items
+-rw-r--r--   1 root supergroup          7 2026-12-23 03:04 /user/student/lab3/data/.snapshot/s1/f1.txt
+-rw-r--r--   1 root supergroup          7 2026-12-23 03:04 /user/student/lab3/data/.snapshot/s1/f2.txt
+2026-12-23 03:04:50,707 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:50,707 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -D dfs.replication=1 -cp /user/student/lab3/data/.snapshot/s1/f1.txt /user/student/lab3/data/
+2026-12-23 03:04:51,589 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:51,590 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:51,906 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:51,906 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:52,077 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:04:52,161 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:04:52,718 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:52,718 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -cat /user/student/lab3/data/f1.txt
+2026-12-23 03:04:53,772 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:53,773 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:54,238 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:54,238 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:54,356 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+file 1
+2026-12-23 03:04:54,549 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:54,549 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs snapshotDiff /user/student/lab3/data s1 .
+2026-12-23 03:04:55,286 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:55,286 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:55,368 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:55,368 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:55,385 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:55,386 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:55,431 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:55,431 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:55,475 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:55,475 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:56,219 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:56,219 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Difference between snapshot s1 and current directory under directory /user/student/lab3/data:
+M	.
++	./f1.txt
+-	./f1.txt
+
+2026-12-23 03:04:56,513 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:56,513 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs lsSnapshottableDir
+2026-12-23 03:04:57,564 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:57,565 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:57,863 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:57,864 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+drwxr-xr-x 0 root supergroup 0 2026-12-23 03:04 1 65536 /user/student/lab3/data
+2026-12-23 03:04:58,061 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:58,061 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs getconf -confKey fs.trash.interval
+2026-12-23 03:04:58,754 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:58,754 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:58,808 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:58,808 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:58,824 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:58,824 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:58,855 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:58,855 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:58,890 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:58,890 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+0
++ hdfs dfs -D fs.trash.interval=60 -rm /user/student/lab3/data/f2.txt
++ tee trash-move.txt
+2026-12-23 03:04:59,512 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:59,512 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:59,853 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:59,853 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:04:59,968 INFO fs.TrashPolicyDefault: Moved: 'hdfs://namenode:9000/user/student/lab3/data/f2.txt' to trash at: hdfs://namenode:9000/user/root/.Trash/Current/user/student/lab3/data/f2.txt
+2026-12-23 03:05:00,085 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:00,085 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ grep -F 'to trash at:' trash-move.txt
+2026-12-23 03:04:59,968 INFO fs.TrashPolicyDefault: Moved: 'hdfs://namenode:9000/user/student/lab3/data/f2.txt' to trash at: hdfs://namenode:9000/user/root/.Trash/Current/user/student/lab3/data/f2.txt
+++ sed -n 's/.* to trash at: \([^ ]*\).*/\1/p' trash-move.txt
+++ tail -n 1
++ trash_root=hdfs://namenode:9000/user/root/.Trash/Current/user/student/lab3/data/f2.txt
++ [[ -n hdfs://namenode:9000/user/root/.Trash/Current/user/student/lab3/data/f2.txt ]]
++ trash_file=hdfs://namenode:9000/user/root/.Trash/Current/user/student/lab3/data/f2.txt/user/student/lab3/data/f2.txt
++ hdfs dfs -ls hdfs://namenode:9000/user/root/.Trash/Current/user/student/lab3/data/f2.txt/user/student/lab3/data/f2.txt
+2026-12-23 03:05:01,352 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:01,352 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:01,757 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:01,757 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+ls: `hdfs://namenode:9000/user/root/.Trash/Current/user/student/lab3/data/f2.txt/user/student/lab3/data/f2.txt': No such file or directory
+2026-12-23 03:05:01,932 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:01,932 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+--- Tiep tuc phuc hoi: Hadoop 3.2.1 da in duong dan day du cua tep trong Trash ---
+++ sed -n 's/.* to trash at: \([^ ]*\).*/\1/p' trash-move.txt
+++ tail -n 1
++ trash_path=hdfs://namenode:9000/user/root/.Trash/Current/user/student/lab3/data/f2.txt
++ [[ -n hdfs://namenode:9000/user/root/.Trash/Current/user/student/lab3/data/f2.txt ]]
++ [[ hdfs://namenode:9000/user/root/.Trash/Current/user/student/lab3/data/f2.txt == *\/\u\s\e\r\/\s\t\u\d\e\n\t\/\l\a\b\3\/\d\a\t\a\/\f\2\.\t\x\t ]]
++ trash_file=hdfs://namenode:9000/user/root/.Trash/Current/user/student/lab3/data/f2.txt
++ hdfs dfs -ls hdfs://namenode:9000/user/root/.Trash/Current/user/student/lab3/data/f2.txt
+2026-12-23 03:05:20,092 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:20,093 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:20,545 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:20,545 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+-rw-r--r--   1 root supergroup          7 2026-12-23 03:04 hdfs://namenode:9000/user/root/.Trash/Current/user/student/lab3/data/f2.txt
+2026-12-23 03:05:20,774 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:20,774 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -mv hdfs://namenode:9000/user/root/.Trash/Current/user/student/lab3/data/f2.txt /user/student/lab3/data/
+2026-12-23 03:05:21,746 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:21,746 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:22,183 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:22,184 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:22,406 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:22,406 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -cat /user/student/lab3/data/f2.txt
+2026-12-23 03:05:23,342 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:23,342 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:23,819 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:23,819 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:23,959 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+file 2
+2026-12-23 03:05:24,139 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:24,139 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -D fs.trash.interval=60 -rm -skipTrash /user/student/lab3/big64.txt
+2026-12-23 03:05:25,041 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:25,041 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:25,386 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:25,386 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Deleted /user/student/lab3/big64.txt
+2026-12-23 03:05:25,592 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:25,592 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -test -e /user/student/lab3/big64.txt
+2026-12-23 03:05:26,498 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:26,498 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:26,867 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:26,867 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:27,039 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:27,039 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+
+LENH TIEN ICH VA SAFE MODE
++ printf '\nLENH TIEN ICH VA SAFE MODE\n'
++ printf 'dong 1\n'
++ printf 'dong 2\n'
++ hdfs dfs -D dfs.replication=1 -put a.txt /user/student/lab3/log.txt
+2026-12-23 03:05:27,920 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:27,920 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:28,227 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:28,227 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:28,364 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:05:28,571 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:28,571 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -appendToFile b.txt /user/student/lab3/log.txt
+2026-12-23 03:05:29,497 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:29,498 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:29,839 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:29,839 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:29,998 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:05:30,241 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:30,241 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -cat /user/student/lab3/log.txt
+2026-12-23 03:05:31,166 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:31,167 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:31,551 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:31,551 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:31,654 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+dong 1
+dong 2
+2026-12-23 03:05:31,840 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:31,840 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -tail /user/student/lab3/big.txt
+2026-12-23 03:05:32,733 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:32,733 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:33,194 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:33,194 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:33,314 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+999887
+39999888
+39999889
+39999890
+39999891
+39999892
+39999893
+39999894
+39999895
+39999896
+39999897
+39999898
+39999899
+39999900
+39999901
+39999902
+39999903
+39999904
+39999905
+39999906
+39999907
+39999908
+39999909
+39999910
+39999911
+39999912
+39999913
+39999914
+39999915
+39999916
+39999917
+39999918
+39999919
+39999920
+39999921
+39999922
+39999923
+39999924
+39999925
+39999926
+39999927
+39999928
+39999929
+39999930
+39999931
+39999932
+39999933
+39999934
+39999935
+39999936
+39999937
+39999938
+39999939
+39999940
+39999941
+39999942
+39999943
+39999944
+39999945
+39999946
+39999947
+39999948
+39999949
+39999950
+39999951
+39999952
+39999953
+39999954
+39999955
+39999956
+39999957
+39999958
+39999959
+39999960
+39999961
+39999962
+39999963
+39999964
+39999965
+39999966
+39999967
+39999968
+39999969
+39999970
+39999971
+39999972
+39999973
+39999974
+39999975
+39999976
+39999977
+39999978
+39999979
+39999980
+39999981
+39999982
+39999983
+39999984
+39999985
+39999986
+39999987
+39999988
+39999989
+39999990
+39999991
+39999992
+39999993
+39999994
+39999995
+39999996
+39999997
+39999998
+39999999
+40000000
+2026-12-23 03:05:33,494 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:33,494 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -getmerge /user/student/lab3/data data_merged.txt
+2026-12-23 03:05:34,361 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:34,362 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:34,386 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:34,386 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:34,983 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:34,983 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:35,015 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:05:35,194 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:35,194 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ cat data_merged.txt
++ hdfs dfs -test -e /user/student/lab3/log.txt
+file 1
+file 2
+2026-12-23 03:05:36,457 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:36,458 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:36,809 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:36,810 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:37,012 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:37,013 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Ton tai
++ printf 'Ton tai\n'
++ hdfs dfsadmin -safemode get
++ grep -F 'Safe mode is OFF'
+2026-12-23 03:05:37,741 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:37,742 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:37,799 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:37,799 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:37,864 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:37,865 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:38,306 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:38,306 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:38,474 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:38,474 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Safe mode is OFF
++ trap leave_safe_mode EXIT
++ trap 'exit 130' INT
++ trap 'exit 143' TERM
++ hdfs dfsadmin -safemode enter
+2026-12-23 03:05:39,198 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:39,198 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:39,253 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:39,253 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:39,295 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:39,295 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:39,685 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:39,686 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Safe mode is ON
+2026-12-23 03:05:39,863 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:39,863 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ expect_failure 'safe mode' hdfs dfs -D dfs.replication=1 -put f3.txt /user/student/lab3/
++ local 'expected=safe mode' output
++ shift
+++ hdfs dfs -D dfs.replication=1 -put f3.txt /user/student/lab3/
+2026-12-23 03:05:40,796 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:40,796 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:41,152 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:41,153 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+put: Cannot create file/user/student/lab3/f3.txt._COPYING_. Name node is in safe mode.
+2026-12-23 03:05:41,375 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:41,376 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ output='2026-12-23 03:05:40,796 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:40,796 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:41,152 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:41,153 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+put: Cannot create file/user/student/lab3/f3.txt._COPYING_. Name node is in safe mode.
+2026-12-23 03:05:41,375 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:41,376 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.'
++ printf '%s\n' '2026-12-23 03:05:40,796 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:40,796 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:41,152 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:41,153 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+put: Cannot create file/user/student/lab3/f3.txt._COPYING_. Name node is in safe mode.
+2026-12-23 03:05:41,375 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:41,376 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.'
++ grep -Eiq -- 'safe mode'
++ leave_safe_mode
++ hdfs dfsadmin -safemode leave
+2026-12-23 03:05:42,063 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:42,064 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:42,121 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:42,121 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:42,164 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:42,164 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:42,664 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:42,664 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Safe mode is OFF
+2026-12-23 03:05:42,859 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:42,859 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ trap - EXIT INT TERM
++ hdfs dfsadmin -safemode get
++ grep -F 'Safe mode is OFF'
+2026-12-23 03:05:43,546 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:43,547 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:43,601 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:43,601 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:43,654 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:43,654 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:44,075 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:44,075 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:44,255 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:44,255 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Safe mode is OFF
++ printf '\nBAI TAP TONG HOP\n'
++ seq 1 20000000
+
+BAI TAP TONG HOP
++ wc -c
+168888897
++ hdfs dfs -D dfs.replication=1 -D dfs.blocksize=33554432 -put nums.txt /user/student/lab3/nums.txt
+2026-12-23 03:05:46,132 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:46,133 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:46,467 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:46,467 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:46,621 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:05:46,798 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:05:46,884 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:05:47,019 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:05:47,126 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:05:47,227 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:05:47,365 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:47,365 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs fsck /user/student/lab3/nums.txt -files -blocks
++ tee fsck-32.txt
+2026-12-23 03:05:48,033 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:48,034 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:48,099 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:48,099 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:48,138 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:48,138 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:48,172 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:48,172 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:48,654 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:48,654 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Connecting to namenode via http://namenode:9870/fsck?ugi=root&files=1&blocks=1&path=%2Fuser%2Fstudent%2Flab3%2Fnums.txt
+FSCK started by root (auth:SIMPLE) from /172.18.0.2 for path /user/student/lab3/nums.txt at Wed Dec 23 03:05:48 UTC 2026
+/user/student/lab3/nums.txt 168888897 bytes, replicated: replication=1, 6 block(s):  OK
+0. BP-1213209207-172.18.0.2-1797392839355:blk_1073741888_1065 len=33554432 Live_repl=1
+1. BP-1213209207-172.18.0.2-1797392839355:blk_1073741889_1066 len=33554432 Live_repl=1
+2. BP-1213209207-172.18.0.2-1797392839355:blk_1073741890_1067 len=33554432 Live_repl=1
+3. BP-1213209207-172.18.0.2-1797392839355:blk_1073741891_1068 len=33554432 Live_repl=1
+4. BP-1213209207-172.18.0.2-1797392839355:blk_1073741892_1069 len=33554432 Live_repl=1
+5. BP-1213209207-172.18.0.2-1797392839355:blk_1073741893_1070 len=1116737 Live_repl=1
+
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	168888897 B
+ Total files:	1
+ Total blocks (validated):	6 (avg. block size 28148149 B)
+ Minimally replicated blocks:	6 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+FSCK ended at Wed Dec 23 03:05:48 UTC 2026 in 26 milliseconds
+
+
+The filesystem under path '/user/student/lab3/nums.txt' is HEALTHY
+2026-12-23 03:05:48,955 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:48,955 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ grep -E 'Total blocks \(validated\):[[:space:]]+6([^0-9]|$)' fsck-32.txt
+ Total blocks (validated):	6 (avg. block size 28148149 B)
++ grep len=1116737 fsck-32.txt
++ hdfs dfs -mkdir /user/student/lab3/nhom
+5. BP-1213209207-172.18.0.2-1797392839355:blk_1073741893_1070 len=1116737 Live_repl=1
+2026-12-23 03:05:49,841 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:49,841 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:50,154 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:50,154 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:50,357 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:50,357 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfsadmin -setQuota 6 /user/student/lab3/nhom
+2026-12-23 03:05:51,257 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:51,258 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:51,316 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:51,316 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:51,359 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:51,359 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:51,752 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:51,752 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:51,943 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:51,943 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -D dfs.replication=1 -put f1.txt f2.txt f3.txt f4.txt f5.txt /user/student/lab3/nhom/
+2026-12-23 03:05:52,823 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:52,823 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:53,152 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:53,152 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:53,290 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:05:53,387 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:05:53,413 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:05:53,436 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:05:53,458 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:05:53,586 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:53,586 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ expect_failure 'quota.*exceed|NSQuotaExceededException' hdfs dfs -D dfs.replication=1 -put f6.txt /user/student/lab3/nhom/
++ local 'expected=quota.*exceed|NSQuotaExceededException' output
++ shift
+++ hdfs dfs -D dfs.replication=1 -put f6.txt /user/student/lab3/nhom/
+2026-12-23 03:05:54,471 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:54,471 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:54,785 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:54,785 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+put: The NameSpace quota (directories and files) of directory /user/student/lab3/nhom is exceeded: quota=6 file count=7
+2026-12-23 03:05:55,000 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:55,001 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ output='2026-12-23 03:05:54,471 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:54,471 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:54,785 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:54,785 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+put: The NameSpace quota (directories and files) of directory /user/student/lab3/nhom is exceeded: quota=6 file count=7
+2026-12-23 03:05:55,000 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:55,001 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.'
++ printf '%s\n' '2026-12-23 03:05:54,471 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:54,471 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:54,785 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:54,785 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+put: The NameSpace quota (directories and files) of directory /user/student/lab3/nhom is exceeded: quota=6 file count=7
+2026-12-23 03:05:55,000 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:55,001 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.'
++ grep -Eiq -- 'quota.*exceed|NSQuotaExceededException'
++ hdfs dfs -count -q -h /user/student/lab3/nhom
+2026-12-23 03:05:55,883 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:55,883 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:56,189 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:56,189 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+           6               0            none             inf            1            5                 35 /user/student/lab3/nhom
+2026-12-23 03:05:56,404 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:56,404 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -ls /user/student/lab3/nhom
+2026-12-23 03:05:57,305 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:57,306 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:57,643 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:57,644 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Found 5 items
+-rw-r--r--   1 root supergroup          7 2026-12-23 03:05 /user/student/lab3/nhom/f1.txt
+-rw-r--r--   1 root supergroup          7 2026-12-23 03:05 /user/student/lab3/nhom/f2.txt
+-rw-r--r--   1 root supergroup          7 2026-12-23 03:05 /user/student/lab3/nhom/f3.txt
+-rw-r--r--   1 root supergroup          7 2026-12-23 03:05 /user/student/lab3/nhom/f4.txt
+-rw-r--r--   1 root supergroup          7 2026-12-23 03:05 /user/student/lab3/nhom/f5.txt
+2026-12-23 03:05:57,847 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:57,847 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+++ id -gn nobody
++ reader_group=nogroup
++ hdfs dfs -chgrp nogroup /user/student/lab3/log.txt
+2026-12-23 03:05:58,722 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:58,722 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:59,041 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:59,041 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:59,229 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:05:59,229 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -chmod 640 /user/student/lab3/log.txt
+2026-12-23 03:06:00,286 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:00,287 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:00,940 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:00,940 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:01,182 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:01,182 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -ls /user/student/lab3/log.txt
+2026-12-23 03:06:02,073 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:02,074 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:02,405 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:02,405 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+-rw-r-----   1 root nogroup         14 2026-12-23 03:05 /user/student/lab3/log.txt
+2026-12-23 03:06:02,604 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:02,604 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -cat /user/student/lab3/log.txt
+2026-12-23 03:06:03,484 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:03,484 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:03,840 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:03,841 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:03,947 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+dong 1
+dong 2
+2026-12-23 03:06:04,123 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:04,123 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ runuser -u nobody -- id
+uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup)
++ runuser -u nobody -- hdfs dfs -cat /user/student/lab3/log.txt
+2026-12-23 03:06:05,008 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:05,009 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:05,334 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:05,334 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:05,436 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+dong 1
+dong 2
+2026-12-23 03:06:05,615 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:05,615 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ runuser -u daemon -- id
+uid=1(daemon) gid=1(daemon) groups=1(daemon)
++ expect_failure 'Permission denied' runuser -u daemon -- hdfs dfs -cat /user/student/lab3/log.txt
++ local 'expected=Permission denied' output
++ shift
+++ runuser -u daemon -- hdfs dfs -cat /user/student/lab3/log.txt
++ output='2026-12-23 03:06:06,501 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:06,501 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:06,854 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:06,855 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+cat: Permission denied: user=daemon, access=READ, inode="/user/student/lab3/log.txt":root:nogroup:-rw-r-----
+2026-12-23 03:06:07,057 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:07,058 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.'
++ printf '%s\n' '2026-12-23 03:06:06,501 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:06,501 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:06,854 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:06,855 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+cat: Permission denied: user=daemon, access=READ, inode="/user/student/lab3/log.txt":root:nogroup:-rw-r-----
+2026-12-23 03:06:07,057 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:07,058 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.'
++ grep -Eiq -- 'Permission denied'
+2026-12-23 03:06:06,501 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:06,501 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:06,854 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:06,855 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+cat: Permission denied: user=daemon, access=READ, inode="/user/student/lab3/log.txt":root:nogroup:-rw-r-----
+2026-12-23 03:06:07,057 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:07,058 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -createSnapshot /user/student/lab3/data s2
+2026-12-23 03:06:07,924 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:07,924 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:08,238 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:08,238 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Created snapshot /user/student/lab3/data/.snapshot/s2
+2026-12-23 03:06:08,443 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:08,443 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -D dfs.replication=1 -put f3.txt /user/student/lab3/data/
+2026-12-23 03:06:09,317 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:09,318 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:09,653 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:09,653 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:09,795 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-23 03:06:10,002 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:10,003 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -rm /user/student/lab3/data/f2.txt
+2026-12-23 03:06:10,969 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:10,970 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:11,471 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:11,471 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Deleted /user/student/lab3/data/f2.txt
+2026-12-23 03:06:11,745 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:11,745 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs snapshotDiff /user/student/lab3/data s2 .
++ tee snapshot-diff.txt
+2026-12-23 03:06:12,436 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:12,437 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:12,505 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:12,505 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:12,519 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:12,519 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:12,550 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:12,550 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:12,588 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:12,588 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:12,944 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:12,944 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Difference between snapshot s2 and current directory under directory /user/student/lab3/data:
+M	.
++	./f3.txt
+-	./f2.txt
+
+2026-12-23 03:06:13,116 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:13,116 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ grep -Eq '^M[[:space:]]' snapshot-diff.txt
++ grep -Eq '^\+[[:space:]].*f3\.txt' snapshot-diff.txt
++ grep -Eq '^-[[:space:]].*f2\.txt' snapshot-diff.txt
++ bash /tmp/hadoop-lab3-backup.sh /user/student/lab3/data
+2026-12-23 03:06:14,003 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:14,003 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:14,322 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:14,322 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Created snapshot /user/student/lab3/data/.snapshot/backup_20261223_100613
+2026-12-23 03:06:14,524 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:14,524 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -ls /user/student/lab3/data/.snapshot
+2026-12-23 03:06:15,385 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:15,385 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:15,701 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:15,701 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Found 3 items
+drwxr-xr-x   - root supergroup          0 2026-12-23 03:06 /user/student/lab3/data/.snapshot/backup_20261223_100613
+drwxr-xr-x   - root supergroup          0 2026-12-23 03:04 /user/student/lab3/data/.snapshot/s1
+drwxr-xr-x   - root supergroup          0 2026-12-23 03:06 /user/student/lab3/data/.snapshot/s2
+2026-12-23 03:06:15,896 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:15,896 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ hdfs dfs -ls /user/student/lab3
+2026-12-23 03:06:16,791 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:16,792 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:17,122 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:17,122 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+Found 8 items
+-rw-r--r--   1 root supergroup  348888897 2026-12-23 03:00 /user/student/lab3/big.txt
+drwxr-xr-x   - root supergroup          0 2026-12-23 03:06 /user/student/lab3/data
+-rw-r-----   1 root nogroup            14 2026-12-23 03:05 /user/student/lab3/log.txt
+drwxr-xr-x   - root supergroup          0 2026-12-23 03:05 /user/student/lab3/nhom
+-rw-r--r--   1 root supergroup  168888897 2026-12-23 03:05 /user/student/lab3/nums.txt
+drwx------   - root ketoan              0 2026-12-23 03:01 /user/student/lab3/private
+drwxr-xr-x   - root supergroup          0 2026-12-23 03:04 /user/student/lab3/quota
+drwxr-xr-x   - root supergroup          0 2026-12-23 03:04 /user/student/lab3/space
+2026-12-23 03:06:17,331 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
+2026-12-23 03:06:17,331 WARN conf.Configuration: hdfs-site.xml:an attempt to override final parameter: dfs.permissions.enabled;  Ignoring.
++ printf '\nLAB 3 HOAN TAT\n'
+
+LAB 3 HOAN TAT
+--- Khoi phuc cau hinh kiem tra quyen ban dau, kiem tra HDFS sau khi khoi dong lai ---
+dfs.permissions.enabled:
+false
+fs.trash.interval:
+0
+Safe mode is OFF
+Found 3 items
+drwxr-xr-x   - root supergroup          0 2026-12-23 03:06 /user/student/lab3/data/.snapshot/backup_20261223_100613
+drwxr-xr-x   - root supergroup          0 2026-12-23 03:06 /user/student/lab3/data/.snapshot/s1
+drwxr-xr-x   - root supergroup          0 2026-12-23 03:06 /user/student/lab3/data/.snapshot/s2
+Difference between snapshot s2 and current directory under directory /user/student/lab3/data:
+M	.
++	./f3.txt
+-	./f2.txt
+
+drwx------   - root ketoan          0 2026-12-23 03:01 /user/student/lab3/private
+-rw-r-----   1 root nogroup         14 2026-12-23 03:05 /user/student/lab3/log.txt
+           6               0            none             inf            1            5                 35 /user/student/lab3/nhom
+Found 2 items
+-rw-r--r--   1 root supergroup          0 2026-12-23 02:59 /user/student/output/wordcount/_SUCCESS
+-rw-r--r--   1 root supergroup        301 2026-12-23 02:59 /user/student/output/wordcount/part-r-00000
+Found 2 items
+-rw-r--r--   1 root supergroup          0 2026-12-23 02:59 /user/student/output/wordcount_repeat/_SUCCESS
+-rw-r--r--   1 root supergroup         23 2026-12-23 02:59 /user/student/output/wordcount_repeat/part-r-00000

@@ -1,0 +1,22 @@
+﻿[
+    {
+        "id":  "application_1797994617425_0001",
+        "name":  "word count",
+        "applicationType":  "MAPREDUCE",
+        "state":  "FINISHED",
+        "finalStatus":  "SUCCEEDED",
+        "progress":  100.0,
+        "startedTime":  1797994736882,
+        "finishedTime":  1797994755663
+    },
+    {
+        "id":  "application_1797994617425_0002",
+        "name":  "word count",
+        "applicationType":  "MAPREDUCE",
+        "state":  "FINISHED",
+        "finalStatus":  "SUCCEEDED",
+        "progress":  100.0,
+        "startedTime":  1797994767026,
+        "finishedTime":  1797994781853
+    }
+]

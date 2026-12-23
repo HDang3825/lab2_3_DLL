@@ -1,0 +1,43 @@
+FSCK started by root (auth:SIMPLE) from /172.18.0.2 for path /user/student/lab3/big.txt at Wed Dec 23 03:00:16 UTC 2026
+/user/student/lab3/big.txt 348888897 bytes, replicated: replication=1, 3 block(s):  OK
+0. BP-1213209207-172.18.0.2-1797392839355:blk_1073741869_1045 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.5:9866,DS-11fdb97f-67dd-4c16-ae79-28f45068b4da,DISK]]
+1. BP-1213209207-172.18.0.2-1797392839355:blk_1073741870_1046 len=134217728 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.5:9866,DS-11fdb97f-67dd-4c16-ae79-28f45068b4da,DISK]]
+2. BP-1213209207-172.18.0.2-1797392839355:blk_1073741871_1047 len=80453441 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.5:9866,DS-11fdb97f-67dd-4c16-ae79-28f45068b4da,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	348888897 B
+ Total files:	1
+ Total blocks (validated):	3 (avg. block size 116296299 B)
+ Minimally replicated blocks:	3 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+FSCK ended at Wed Dec 23 03:00:16 UTC 2026 in 9 milliseconds
+
+
+The filesystem under path '/user/student/lab3/big.txt' is HEALTHY
