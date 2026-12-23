@@ -6,7 +6,7 @@ Thực hành ngày 23/12/2026 trên cụm Hadoop Docker của Lab 1. Lab 2 thự
 
 | Tệp | Nội dung và công dụng |
 |---|---|
-| [README.md](README.md) | Mục lục bàn giao, liên kết nhanh đến minh chứng và phần trả lời các câu hỏi của đề. |
+| [README.md](../README.md) | Mục lục bàn giao, liên kết nhanh đến minh chứng và phần trả lời các câu hỏi của đề. |
 | [bao_cao.md](bao_cao.md) | Báo cáo kết quả và giải thích từng tệp trong bộ bàn giao. |
 | [huong_dan_chay.md](huong_dan_chay.md) | Chỉ cách xem minh chứng, kiểm tra cụm hiện tại và chạy lại hai bài trên cụm thực hành. |
 | [lab2.sh](lab2.sh) | Tạo dữ liệu mẫu, tải lên HDFS, thực hành sao chép, tải xuống và xóa tệp mẫu phụ. Chạy hai job WordCount rồi so sánh đầu ra với số đếm dự kiến. |

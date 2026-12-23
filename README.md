@@ -2,18 +2,18 @@
 
 Thực hành ngày 23/12/2026 trên cụm Docker `lab1`. Hadoop gồm một DataNode và một NodeManager. WordCount dùng JAR có sẵn của Hadoop. Hệ số nhân bản mặc định của cụm là 3. Các lần nạp dữ liệu bài thực hành dùng hệ số 1, riêng bước thử thiếu bản sao đặt tạm 2. Nhật ký Hadoop trong container ghi giờ UTC.
 
-Đọc [Báo cáo thực hành](bao_cao.md) để xem công dụng từng tệp và [Hướng dẫn chạy](huong_dan_chay.md) để kiểm tra hoặc chạy lại.
+Đọc [Báo cáo thực hành](bao_cao/bao_cao.md) để xem công dụng từng tệp và [Hướng dẫn chạy](bao_cao/huong_dan_chay.md) để kiểm tra hoặc chạy lại.
 
 ## Mở nhanh
 
 | Cần xem | Vị trí |
 |---|---|
-| Lệnh, đầu ra và mã ứng dụng YARN của Lab 2 | [lab2.log](lab2.log), [trạng thái YARN](ket_qua/yarn-jobs.json) |
-| WordCount và file mẫu tải về | [Kết quả mẫu](ket_qua/wordcount-sample.tsv), [kết quả lần hai](ket_qua/wordcount-repeat.tsv), [file tải về](ket_qua/sample_downloaded.txt) |
-| Lệnh và đầu ra Lab 3 | [lab3.log](lab3.log), [kiểm tra sau khi chạy](ket_qua/kiem-tra-sau-khi-chay.txt) |
-| Minh chứng block và bản sao | [128 MiB](ket_qua/fsck-128.txt), [64 MiB](ket_qua/fsck-64.txt), [32 MiB](ket_qua/fsck-32.txt), [replication 2](ket_qua/fsck-rep2.txt), [báo cáo cụm](ket_qua/cluster-report.txt) |
-| Minh chứng phục hồi và chênh lệch snapshot | [Trash](ket_qua/trash-move.txt), [snapshotDiff](ket_qua/snapshot-diff.txt), [file gộp](ket_qua/data_merged.txt) |
-| Tập lệnh thực hành | [lab2.sh](lab2.sh), [lab3.sh](lab3.sh), [backup.sh](backup.sh) |
+| Lệnh, đầu ra và mã ứng dụng YARN của Lab 2 | [lab2.log](bao_cao/lab2.log), [trạng thái YARN](bao_cao/ket_qua/yarn-jobs.json) |
+| WordCount và file mẫu tải về | [Kết quả mẫu](bao_cao/ket_qua/wordcount-sample.tsv), [kết quả lần hai](bao_cao/ket_qua/wordcount-repeat.tsv), [file tải về](bao_cao/ket_qua/sample_downloaded.txt) |
+| Lệnh và đầu ra Lab 3 | [lab3.log](bao_cao/lab3.log), [kiểm tra sau khi chạy](bao_cao/ket_qua/kiem-tra-sau-khi-chay.txt) |
+| Minh chứng block và bản sao | [128 MiB](bao_cao/ket_qua/fsck-128.txt), [64 MiB](bao_cao/ket_qua/fsck-64.txt), [32 MiB](bao_cao/ket_qua/fsck-32.txt), [replication 2](bao_cao/ket_qua/fsck-rep2.txt), [báo cáo cụm](bao_cao/ket_qua/cluster-report.txt) |
+| Minh chứng phục hồi và chênh lệch snapshot | [Trash](bao_cao/ket_qua/trash-move.txt), [snapshotDiff](bao_cao/ket_qua/snapshot-diff.txt), [file gộp](bao_cao/ket_qua/data_merged.txt) |
+| Tập lệnh thực hành | [lab2.sh](bao_cao/lab2.sh), [lab3.sh](bao_cao/lab3.sh), [backup.sh](bao_cao/backup.sh) |
 
 ## Kiểm tra trên Docker
 
